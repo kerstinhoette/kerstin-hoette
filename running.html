@@ -82,9 +82,10 @@
     <main>
       <h1>Off the clock: <span class="km">42.195</span> km at a time</h1>
       <p class="lede">When I am not tracing shocks through production networks, I run marathons — a mix of serious, PB-chasing races and the
-        European circuit of wine-, beer- and costume-fuelled ones (Marathon du Médoc, the Beer Lovers' Marathon). It turns out that a marathon
+        European circuit of wine-, beer- and costume-fuelled ones (Marathon du Médoc, the Beer Lovers' Marathon).</p>
+      /* It turns out that a marathon
         is a pretty good model economy either way: scarce resources, intertemporal choices, supply shocks at kilometre 32 — and, on a good day,
-        a very clear performance indicator at the end. On a Médoc day, the supply shock is deliberate and comes with oysters.</p>
+        a very clear performance indicator at the end. On a Médoc day, the supply shock is deliberate and comes with oysters.*/
 
       <div class="track" aria-hidden="true">
         <span class="runner">
@@ -118,7 +119,7 @@
       <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>21.1</span><span>30</span><span>42.195 km</span></div>
 
       <h2>Two personal records</h2>
-      <p class="muted">A fastest and a slowest — one chased with a stopwatch, the other with a glass of Médoc.</p>
+      <p class="muted">A fastest and a slowest.</p>
       <div class="records" id="records"></div>
 
       <h2>The pace machine</h2>
@@ -206,7 +207,7 @@
     <div class="record slow">
       <div class="eyebrow">With passion</div>
       <div class="time">${slowest.time}</div>
-      <div class="what"><b>${slowest.name}</b>, ${slowest.date.slice(0, 4)}${slowest.note ? " — " + slowest.note : ""}. Pace was never the objective function here.</div>
+      <div class="what"><b>${slowest.name}</b>, ${slowest.date.slice(0, 4)}${slowest.note ? " — " + slowest.note : ""}.</div>
     </div>`;
 
   // ---- pace machine
