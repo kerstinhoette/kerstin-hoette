@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Running — Kerstin Hötte</title>
+  <meta name="description" content="Off the clock: Kerstin Hötte's marathon running, seen through an economist's eyes — personal records and a pace calculator." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+  :root { --bg:#fff; --fg:#0f172a; --muted:#475569; --link:#0a66ff; --card:#f8fafc; --border:#e2e8f0; --accent:#f97316; --accent2:#0ea5e9; --good:#10b981; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --link:#9ecbff; --card:#0f172a; --border:#1f2937; --accent:#fb923c; --accent2:#38bdf8; --good:#34d399; }
+  }
+  [data-theme="dark"] { --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --link:#9ecbff; --card:#0f172a; --border:#1f2937; --accent:#fb923c; --accent2:#38bdf8; --good:#34d399; }
+  [data-theme="light"] { --bg:#fff; --fg:#0f172a; --muted:#475569; --link:#0a66ff; --card:#f8fafc; --border:#e2e8f0; --accent:#f97316; --accent2:#0ea5e9; --good:#10b981; }
+
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial; background:var(--bg); color:var(--fg);}
+  .wrap{max-width:980px;margin:0 auto;padding:24px}
+  a{color:var(--link)}
+  header a{text-decoration:none; font-weight:600}
+  header a[aria-current]{color:var(--fg)}
+  .sub{color:var(--muted); margin:0 0 16px}
+  .theme-toggle{display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; color:var(--fg);
+       border:1px solid var(--border); padding:6px 10px; border-radius:10px; background:transparent; font-weight:600}
+  h1{font-size:clamp(32px,5.5vw,52px); line-height:1.05; margin:18px 0 6px; letter-spacing:-.02em}
+  h1 .km{color:var(--accent); font-variant-numeric:tabular-nums}
+  .lede{font-size:clamp(17px,2.2vw,19px); color:var(--muted); max-width:62ch}
+  h2{margin:30px 0 10px; font-size:clamp(20px,3vw,26px)}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px}
+  .muted{color:var(--muted)}
+
+  /* track */
+  .track{position:relative; height:46px; margin:18px 0 6px; border-radius:999px; background:repeating-linear-gradient(90deg, var(--border) 0 2px, transparent 2px 9.5%), var(--card); border:1px solid var(--border)}
+  .runner{position:absolute; top:50%; transform:translate(-50%,-50%); width:34px; height:34px; left:3%; animation:run 9s cubic-bezier(.4,.1,.6,1) infinite}
+  .runner svg{display:block; width:100%; height:100%}
+  .finish{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:22px}
+  @keyframes run{0%{left:3%} 70%{left:76%} 78%{left:79%} 100%{left:94%}}
+  .ticks{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+  /* records */
+  .records{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:10px 0 0}
+  .record{border-radius:14px; padding:16px; border:1px solid var(--border)}
+  .record.fast{background:linear-gradient(135deg, color-mix(in srgb, var(--accent2) 14%, var(--card)), var(--card))}
+  .record.slow{background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--card)), var(--card))}
+  .record .eyebrow{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+  .record .time{font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; margin:2px 0}
+  .record.fast .time{color:var(--accent2)}
+  .record.slow .time{color:var(--accent)}
+  .record .what{font-size:14.5px}
+  .record .what b{font-weight:700}
+
+  /* calculator */
+  .calc{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+  .calc label{font-weight:700}
+  .calc input[type=range]{width:100%; accent-color:var(--accent)}
+  .big{font-size:34px; font-weight:800; font-variant-numeric:tabular-nums}
+  .eq{list-style:none; padding:0; margin:0; display:grid; gap:6px}
+  .eq li{border:1px solid var(--border); border-radius:10px; padding:6px 10px; background:var(--bg)}
+  .eq b{font-variant-numeric:tabular-nums}
+
+  /* glossary */
+  .gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
+  .gloss .card h3{margin:0 0 4px; font-size:16px}
+  .gloss .card p{margin:0; font-size:15px; color:var(--muted)}
+  footer{margin-top:28px; color:var(--muted); font-size:14px}
+  @media (max-width:640px){ .calc{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion: reduce){ .runner{animation:none; left:50%} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="sub"><a href="./index.html">← Home</a> ·
+         <a href="./research.html">Research</a> ·
+         <a href="./publications.html">Publications</a> ·
+         <a href="./dinnet.html">ANR project DINNET</a> ·
+         <a href="./running.html" aria-current="page">Running</a> ·
+         <a href="./cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
+      <button id="toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌓 System</button>
+    </header>
+
+    <main>
+      <h1>Off the clock: <span class="km">42.195</span> km at a time</h1>
+      <p class="lede">When I am not tracing shocks through production networks, I run marathons — a mix of serious, PB-chasing races and the
+        European circuit of wine-, beer- and costume-fuelled ones (Marathon du Médoc, the Beer Lovers' Marathon). It turns out that a marathon
+        is a pretty good model economy either way: scarce resources, intertemporal choices, supply shocks at kilometre 32 — and, on a good day,
+        a very clear performance indicator at the end. On a Médoc day, the supply shock is deliberate and comes with oysters.</p>
+
+      <div class="track" aria-hidden="true">
+        <span class="runner">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <!-- back arm -->
+            <path d="M27 30 L16 24" stroke="#1a1d23" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- back leg -->
+            <path d="M28 40 L17 52 L9 49" stroke="#1a1d23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- torso (singlet) -->
+            <path d="M24 24 L30 41" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M24 24 L30 41" stroke="#1a1d23" stroke-width="13" stroke-linecap="round" fill="none" opacity="0"/>
+            <!-- front leg -->
+            <path d="M30 41 L40 49 L48 44" stroke="#1a1d23" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- front arm -->
+            <path d="M26 29 L37 35 L42 29" stroke="#1a1d23" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- ponytail -->
+            <path d="M33 11 C42 6 45 15 39 18 C44 19 42 25 36 23" fill="#6b4226" stroke="#1a1d23" stroke-width="2"/>
+            <!-- head -->
+            <circle cx="27" cy="17" r="8.5" fill="#f0c49a" stroke="#1a1d23" stroke-width="2.5"/>
+            <!-- visor / sunglasses -->
+            <rect x="20.5" y="15" width="12" height="4.2" rx="2.1" fill="#1a1d23"/>
+            <!-- smile -->
+            <path d="M23 21.5 Q27 24 31 21" stroke="#1a1d23" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <!-- shoes -->
+            <ellipse cx="9" cy="50.5" rx="5.5" ry="3" fill="#fff" stroke="#1a1d23" stroke-width="2"/>
+            <ellipse cx="48" cy="45.5" rx="5.5" ry="3" fill="#fff" stroke="#1a1d23" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="finish">🏁</span>
+      </div>
+      <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>21.1</span><span>30</span><span>42.195 km</span></div>
+
+      <h2>Two personal records</h2>
+      <p class="muted">A fastest and a slowest — one chased with a stopwatch, the other with a glass of Médoc.</p>
+      <div class="records" id="records"></div>
+
+      <h2>The pace machine</h2>
+      <div class="card calc">
+        <div>
+          <label for="target">Target finish time: <span id="tval" class="big">4:00:00</span></label>
+          <input id="target" type="range" min="7200" max="21600" step="60" value="14400" aria-describedby="tval" />
+          <div class="ticks"><span>2:00</span><span>3:00</span><span>4:00</span><span>5:00</span><span>6:00</span></div>
+          <p class="muted">For reference: the men’s world record is just over two hours; most big-city marathons close the course after six or seven.</p>
+        </div>
+        <ul class="eq" id="eq" aria-live="polite"></ul>
+      </div>
+
+      <h2>An economist’s marathon glossary</h2>
+      <div class="gloss">
+        <div class="card"><h3>Intertemporal optimisation</h3><p>Spend too much glycogen early and you pay it back with interest later. Even pacing is the textbook consumption-smoothing solution.</p></div>
+        <div class="card"><h3>Supply shock</h3><p>Kilometre 32, give or take: the moment the energy input runs short and every subsequent kilometre gets more expensive.</p></div>
+        <div class="card"><h3>Intermediate inputs</h3><p>Aid stations. Water, gels and bananas move along a well-organised supply chain — skip a node and the shock propagates downstream.</p></div>
+        <div class="card"><h3>Negative split</h3><p>Back-loaded growth: running the second half faster than the first. Rare, admired, and frequently promised in pre-race forecasts.</p></div>
+        <div class="card"><h3>Nowcasting</h3><p>Estimating your finish time at kilometre 25 from incomplete, noisy, real-time data. Revisions are common after kilometre 35.</p></div>
+      </div>
+    </main>
+
+    <footer>© <span id="y"></span> Kerstin Hötte</footer>
+  </div>
+
+  <script>
+  /* =====================================================================
+     RACE DATA. type: "race" (serious / PB-chasing) or "fun" (themed —
+     wine, beer, costume). time format "h:mm:ss". Source: marathonview.net
+     (public results aggregator) cross-checked against event result pages;
+     one near-duplicate 2006 Hamburg entry was dropped as almost certainly
+     a database error (identical time to the 2015 Hamburg race).
+     Everything on this page updates automatically from this list.
+     ===================================================================== */
+  const RACES = [
+    { date: "2015-04-26", name: "Haspa Marathon Hamburg", time: "4:01:33", type: "race" },
+    { date: "2016-04-10", name: "Bonn Marathon", time: "3:38:31", type: "race" },
+    { date: "2016-10-09", name: "Essen Marathon", time: "3:33:06", type: "race" },
+    { date: "2017-01-01", name: "Neujahrsmarathon Zürich", time: "3:33:21", type: "race" },
+    { date: "2017-03-19", name: "43. Königsforst Marathon", time: "3:25:50", type: "race" },
+    { date: "2017-04-02", name: "Freiburg Marathon", time: "3:19:09", type: "race" },
+    { date: "2017-06-11", name: "34. Rhein-Ruhr-Marathon", time: "3:27:11", type: "race" },
+    { date: "2017-09-09", name: "Marathon du Médoc", time: "3:40:33", type: "fun", note: "wine & costumes" },
+    { date: "2017-10-08", name: "Essen Marathon", time: "3:11:50", type: "race" },
+    { date: "2018-03-25", name: "Marathon de Montpellier", time: "3:06:17", type: "race" },
+    { date: "2018-05-06", name: "Gutenberg Marathon Mainz", time: "3:15:56", type: "race" },
+    { date: "2018-06-16", name: "7. Ahrathon", time: "3:22:37", type: "race" },
+    { date: "2019-04-07", name: "Bonn Marathon", time: "3:17:26", type: "race" },
+    { date: "2019-05-26", name: "Marathon Würzburg", time: "3:18:22", type: "race" },
+    { date: "2019-09-08", name: "18. Volksbank-Münster-Marathon", time: "3:13:07", type: "race" },
+    { date: "2019-10-13", name: "Essen Marathon", time: "3:14:24", type: "race" },
+    { date: "2020-01-01", name: "Neujahrsmarathon Zürich", time: "3:15:24", type: "race" },
+    { date: "2023-09-02", name: "Marathon du Médoc", time: "6:35:21", type: "fun", note: "wine & costumes" },
+    { date: "2024-09-07", name: "Marathon du Médoc", time: "4:35:13", type: "fun", note: "wine & costumes" },
+    { date: "2024-11-17", name: "Marathon International", time: "3:26:06", type: "race" },
+    { date: "2025-05-18", name: "Beer Lovers' Marathon", time: "7:16:24", type: "fun", note: "a beer every km" },
+    { date: "2025-09-06", name: "Marathon du Médoc", time: "5:54:08", type: "fun", note: "wine & costumes" },
+    { date: "2025-09-21", name: "Baden-Marathon Karlsruhe", time: "3:11:00", type: "race" },
+    { date: "2026-04-19", name: "Deutsche Post Marathon Bonn", time: "2:59:16", type: "race" },
+    { date: "2026-09-05", name: "Marathon du Médoc", time: "5:34:13", type: "fun", note: "wine & costumes" },
+  ];
+
+  const KM = 42.195;
+  const toSec = t => t.split(":").reduce((a, x) => a * 60 + Number(x), 0);
+  const hms = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); };
+  const ms = s => { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const fmt = (n, d = 0) => n.toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
+
+  const races = RACES.map(r => ({ ...r, sec: toSec(r.time) })).sort((a, b) => a.date.localeCompare(b.date));
+  const n = races.length;
+  const fastest = n ? races.reduce((a, b) => (b.sec < a.sec ? b : a)) : null;
+  const slowest = n ? races.reduce((a, b) => (b.sec > a.sec ? b : a)) : null;
+  const best = fastest; // kept for the pace-machine comparison below
+
+  // ---- two records
+  const rec = document.getElementById("records");
+  rec.innerHTML = !n ? "" : `
+    <div class="record fast">
+      <div class="eyebrow">Fastest</div>
+      <div class="time">${fastest.time}</div>
+      <div class="what"><b>${fastest.name}</b>, ${fastest.date.slice(0, 4)} — ${ms(fastest.sec / KM)} min/km. A sub-3-hour finish.</div>
+    </div>
+    <div class="record slow">
+      <div class="eyebrow">With passion</div>
+      <div class="time">${slowest.time}</div>
+      <div class="what"><b>${slowest.name}</b>, ${slowest.date.slice(0, 4)}${slowest.note ? " — " + slowest.note : ""}. Pace was never the objective function here.</div>
+    </div>`;
+
+  // ---- pace machine
+  const tgt = document.getElementById("target"), tval = document.getElementById("tval"), eq = document.getElementById("eq");
+  function update() {
+    const s = Number(tgt.value), pace = s / KM;
+    tval.textContent = hms(s);
+    const kmh = KM / (s / 3600);
+    const vs = best ? best.sec - s : null;
+    eq.innerHTML = [
+      `Pace: <b>${ms(pace)}</b> min/km · <b>${ms(pace * 1.609344)}</b> min/mile`,
+      `Average speed: <b>${fmt(kmh, 1)}</b> km/h`,
+      `Half-marathon split for an even pace: <b>${hms(s / 2)}</b>`,
+      `Each 100 m takes <b>${fmt(pace / 10, 1)}</b> seconds — roughly ${fmt(pace / 10 / 0.4, 0)} heartbeats at race effort`,
+      `Equivalent to <b>${fmt(s / 3600 * 60 / 50, 1)}</b> back-to-back 50-minute lectures`,
+      vs === null ? `Personal-best comparison: data pending` :
+        (vs > 0 ? `That would be a new PB by <b>${hms(vs)}</b> 🎉` : `That is <b>${hms(-vs)}</b> slower than my PB — a recovery run`),
+    ].map(x => `<li>${x}</li>`).join("");
+  }
+  tgt.addEventListener("input", update); update();
+
+  // ---- theme toggle (same as the rest of the site)
+  (function () {
+    const root = document.documentElement, KEY = "theme", btn = document.getElementById("toggle");
+    function apply(t) { root.setAttribute("data-theme", t); btn.textContent = t === "dark" ? "🌙 Dark" : t === "light" ? "☀️ Light" : "🌓 System"; }
+    function cycle() {
+      const c = root.getAttribute("data-theme") || "system";
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = c === "system" ? (prefersDark ? "light" : "dark") : (c === "dark" ? "light" : "system");
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      apply(next);
+    }
+    let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(saved || "system"); btn.addEventListener("click", cycle);
+    document.getElementById("y").textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>

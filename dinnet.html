@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DINNET (ANR) — Kerstin Hötte</title>
+  <meta name="description" content="DINNET — Dissecting inflation in large-scale payment network data in real time. ANR JCJC project coordinated by Kerstin Hötte (Kedge Business School). Coming soon." />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:title" content="DINNET — Dissecting inflation in payment network data in real time" />
+  <meta property="og:description" content="ANR JCJC project coordinated by Kerstin Hötte. Coming soon." />
+  <style>
+  :root { --bg:#fff; --fg:#0f172a; --muted:#475569; --link:#0a66ff; --card:#f8fafc; --border:#e2e8f0; --accent:#10b981; --accent2:#0ea5e9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --link:#9ecbff; --card:#0f172a; --border:#1f2937; --accent:#34d399; --accent2:#38bdf8; }
+  }
+  [data-theme="dark"] { --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --link:#9ecbff; --card:#0f172a; --border:#1f2937; --accent:#34d399; --accent2:#38bdf8; }
+  [data-theme="light"] { --bg:#fff; --fg:#0f172a; --muted:#475569; --link:#0a66ff; --card:#f8fafc; --border:#e2e8f0; --accent:#10b981; --accent2:#0ea5e9; }
+
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial; background:var(--bg); color:var(--fg);}
+  .wrap{max-width:980px;margin:0 auto;padding:24px}
+  a{color:var(--link)}
+  header a{text-decoration:none; font-weight:600}
+  header a[aria-current]{color:var(--fg)}
+  .sub{color:var(--muted); margin:0 0 16px}
+  .theme-toggle{display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; color:var(--fg);
+       border:1px solid var(--border); padding:6px 10px; border-radius:10px; background:transparent; font-weight:600}
+
+  .hero{position:relative; overflow:hidden; border:1px solid var(--border); border-radius:20px; padding:28px; margin:18px 0;
+        background:radial-gradient(700px 300px at 85% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+                   radial-gradient(600px 300px at 0% 100%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 70%), var(--card)}
+  .hero-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:20px; align-items:center}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+         border:1px solid var(--accent); color:var(--accent); border-radius:999px; padding:4px 12px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent)}100%{box-shadow:0 0 0 10px transparent}}
+  h1{font-size:clamp(34px,6vw,56px); line-height:1.05; margin:12px 0 6px; letter-spacing:-.02em}
+  h1 .x{color:var(--accent)}
+  .tagline{font-size:clamp(17px,2.2vw,20px); color:var(--muted); margin:0 0 14px}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+  .facts li{border:1px solid var(--border); border-radius:10px; padding:4px 10px; font-size:14px; background:var(--bg)}
+  svg.net{width:100%; height:auto; max-height:260px}
+  svg.net line{stroke:var(--muted); stroke-opacity:.35; stroke-width:1.2}
+  svg.net circle.n{fill:var(--card); stroke:var(--accent2); stroke-width:2}
+  svg.net circle.pulse{fill:var(--accent)}
+
+  h2{margin:26px 0 10px; font-size:clamp(20px,3vw,26px)}
+  .axes{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px}
+  .card h3{margin:0 0 4px; font-size:17px}
+  .card .k{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent)}
+  .card p{margin:0; color:var(--muted); font-size:15px}
+  .team{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; padding:0; list-style:none}
+  .team li{border:1px solid var(--border); border-radius:12px; padding:10px 12px}
+  .team .who{font-weight:700}
+  .team .aff{color:var(--muted); font-size:14px}
+  .soon{list-style:none; padding:0; display:grid; gap:8px}
+  .soon li{display:flex; gap:10px; align-items:baseline}
+  .soon li::before{content:"◌"; color:var(--accent); font-weight:700}
+  .cta{border:1px dashed var(--accent); border-radius:14px; padding:14px 16px; margin-top:12px}
+  footer{margin-top:28px; color:var(--muted); font-size:14px}
+
+  /* open position */
+  .position{border:1px solid var(--accent); border-radius:16px; padding:18px 20px; background:color-mix(in srgb, var(--accent) 6%, var(--card))}
+  .position .open-badge{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+       color:#fff; background:var(--accent); border-radius:999px; padding:3px 10px}
+  .position h3{margin:10px 0 4px; font-size:clamp(19px,2.6vw,23px)}
+  .keyfacts{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:14px 0}
+  .keyfacts div{background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px 10px}
+  .keyfacts .kf-label{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+  .keyfacts .kf-value{font-size:14.5px; margin-top:2px}
+  .qual-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:16px 0}
+  .qual-grid h4{margin:0 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)}
+  .qual-grid ul{margin:0; padding-left:18px; font-size:14.5px}
+  .qual-grid li{margin:3px 0}
+  .apply-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px}
+  .apply-btn{display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none; color:#fff; background:var(--accent);
+       border-radius:10px; padding:10px 16px}
+  .apply-link{font-size:14px}
+  .note{font-size:13px; color:var(--muted); margin-top:10px}
+  @media (max-width:720px){ .hero-grid{grid-template-columns:1fr} .hero{padding:20px} }
+  @media (prefers-reduced-motion: reduce){ .dot{animation:none} svg.net animateMotion{display:none} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="sub"><a href="./index.html">← Home</a> ·
+         <a href="./research.html">Research</a> ·
+         <a href="./publications.html">Publications</a> ·
+         <a href="./dinnet.html" aria-current="page">ANR project DINNET</a> ·
+         <a href="./running.html">Running</a> ·
+         <a href="./cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
+      <button id="toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌓 System</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-grid">
+          <div>
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Funded · coming soon</span>
+            <h1 id="title">DIN<span class="x">NET</span></h1>
+            <p class="tagline"><strong>D</strong>issecting <strong>IN</strong>flation in large-scale payment <strong>NET</strong>work data in real time</p>
+            <ul class="facts">
+              <li>ANR JCJC · Young Researcher grant</li>
+              <li>36 months</li>
+              <li>Coordinator: Kerstin Hötte, Kedge Business School</li>
+            </ul>
+          </div>
+          <!-- Decorative: a small production network with a price shock travelling along supply-chain links -->
+          <svg class="net" viewBox="0 0 320 220" role="img" aria-label="Illustration: a price shock travelling through a network of industries">
+            <line x1="40" y1="40" x2="140" y2="60"/><line x1="140" y1="60" x2="250" y2="40"/>
+            <line x1="140" y1="60" x2="160" y2="140"/><line x1="40" y1="40" x2="60" y2="150"/>
+            <line x1="60" y1="150" x2="160" y2="140"/><line x1="160" y1="140" x2="270" y2="170"/>
+            <line x1="250" y1="40" x2="270" y2="170"/><line x1="160" y1="140" x2="110" y2="200"/>
+            <line x1="250" y1="40" x2="290" y2="100"/><line x1="290" y1="100" x2="270" y2="170"/>
+            <circle class="n" cx="40" cy="40" r="9"/><circle class="n" cx="140" cy="60" r="12"/><circle class="n" cx="250" cy="40" r="8"/>
+            <circle class="n" cx="60" cy="150" r="8"/><circle class="n" cx="160" cy="140" r="14"/><circle class="n" cx="270" cy="170" r="10"/>
+            <circle class="n" cx="110" cy="200" r="7"/><circle class="n" cx="290" cy="100" r="7"/>
+            <circle class="pulse" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M40,40 L140,60 L160,140 L270,170"/></circle>
+            <circle class="pulse" r="4" opacity=".7"><animateMotion dur="5.5s" repeatCount="indefinite" path="M250,40 L290,100 L270,170"/></circle>
+          </svg>
+        </div>
+      </section>
+
+      <p>
+        Recent inflation has been granular and shock-driven: energy, semiconductors and other critical inputs became expensive in specific sectors,
+        and the price pressure spread unevenly through supply chains. Most monitoring tools, however, are either aggregate or rely on input–output tables
+        published with long delays. <strong>DINNET</strong> uses novel, publicly available <strong>monthly industry-to-industry payment network data</strong> for the UK
+        to trace where inflation originates, how it propagates along production networks, and when it is likely to fade — in close to real time.
+      </p>
+
+      <h2>Research axes</h2>
+      <div class="axes">
+        <div class="card"><div class="k">Axis 1</div><h3>Measurement</h3><p>New indicators that separate nominal from real dynamics using payment values and counts.</p></div>
+        <div class="card"><div class="k">Axis 2</div><h3>Network</h3><p>Network econometric models tracing the granular origins of inflation and the role of central and upstream sectors.</p></div>
+        <div class="card"><div class="k">Axis 3</div><h3>Dynamics</h3><p>Inflation nowcasting and measuring how price pressure accumulates along supply-chain paths.</p></div>
+        <div class="card"><div class="k">Axis 4</div><h3>Dissemination</h3><p>Open data and code, policy briefs, and exchange with statistical offices, central banks and researchers.</p></div>
+      </div>
+
+      <h2>Team</h2>
+      <ul class="team">
+        <li><div class="who">Kerstin Hötte</div><div class="aff">Coordinator · Kedge Business School</div></li>
+        <li><div class="who">Alex Gibberd</div><div class="aff">Lancaster University</div></li>
+        <li><div class="who">Philipp Mundt</div><div class="aff">University of Leipzig</div></li>
+        <li><div class="who">Anton Pichler</div><div class="aff">Vienna University of Economics and Business</div></li>
+        <li><div class="who">Glenn Magerman</div><div class="aff">ECARES, Université libre de Bruxelles</div></li>
+        <li><div class="who">Anastasia Mantziou</div><div class="aff">University of Warwick</div></li>
+      </ul>
+
+      <h2 id="postdoc">Open position: Postdoctoral Researcher</h2>
+      <div class="position">
+        <span class="open-badge">Hiring now</span>
+        <h3>Postdoctoral Researcher in Economics, Production Networks &amp; Inflation</h3>
+        <p class="sub" style="margin:0">A 24-month postdoc to work on DINNET's empirical and methodological research, with scope to co-author papers, present at conferences and build an independent research profile.</p>
+
+        <div class="keyfacts">
+          <div><div class="kf-label">Institution</div><div class="kf-value">KEDGE Business School, France</div></div>
+          <div><div class="kf-label">Funding</div><div class="kf-value">French National Research Agency (ANR) – JCJC programme</div></div>
+          <div><div class="kf-label">Location</div><div class="kf-value">Paris, with remote-working option</div></div>
+          <div><div class="kf-label">Contract</div><div class="kf-value">Full-time, fixed-term; 24 months</div></div>
+          <div><div class="kf-label">Start date</div><div class="kf-value">Ideally first half of 2027; flexible by agreement</div></div>
+          <div><div class="kf-label">Application review</div><div class="kf-value">Rolling basis; open until filled</div></div>
+        </div>
+
+        <div class="qual-grid">
+          <div>
+            <h4>Essential</h4>
+            <ul>
+              <li>A completed (or soon-to-be-completed) PhD in economics or a closely related quantitative field</li>
+              <li>Strong quantitative research skills and experience with empirical data</li>
+              <li>Competence in at least one research programming language (R or Python)</li>
+              <li>Ability to work independently and communicate effectively in English</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Desirable</h4>
+            <ul>
+              <li>Knowledge of production/economic networks, inflation or monetary macroeconomics</li>
+              <li>Experience with network analysis, econometrics, time-series modelling or forecasting</li>
+              <li>Familiarity with national accounts, price statistics or transaction datasets</li>
+              <li>Willingness to learn French (not required for the position)</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="sub" style="margin:0 0 4px"><strong>To apply</strong>, send a CV, a short cover letter, one representative paper or writing sample, and the contact details of two referees, in English, with the subject line "Postdoctoral DINNET".</p>
+
+        <div class="apply-row">
+          <a class="apply-btn" href="mailto:kerstin.hotte@kedgebs.com?subject=Postdoctoral%20DINNET" aria-label="Apply by email">Apply by email →</a>
+          <a class="apply-link" href="./dinnet-postdoc-call.pdf" target="_blank" rel="noopener">Full call (PDF)</a>
+        </div>
+        <p class="note">Applications reviewed on a rolling basis; early applications encouraged. Informal enquiries welcome.</p>
+      </div>
+
+      <h2>Coming soon</h2>
+      <ul class="soon">
+        <li>A project website with an interactive explorer of the payment network data</li>
+        <li>Open data, code and technical documentation under open licences</li>
+        <li>Policy briefs and non-technical pieces on the network origins of inflation</li>
+        <li>An end-of-project conference in Paris on payment data, production networks and inflation</li>
+      </ul>
+
+      <div class="cta">
+        <strong>Interested?</strong> The <a href="#postdoc">postdoctoral position</a> above is now open; a <strong>predoctoral research assistant</strong> position will also be advertised for the project.
+        Researchers and practitioners working with payment or production-network data are also welcome to join the bimonthly
+        <a href="./research.html#payment-data">Payment Data Research seminar</a>.
+        <a href="mailto:kerstin.hotte@kedgebs.com?subject=DINNET">Get in touch</a> to be notified.
+      </div>
+
+      <!-- When the grant reference is available, add: "This project is funded by the French National Research Agency (ANR) under grant ANR-XX-CE26-XXXX." -->
+      <p class="sub" style="margin-top:18px">Funded by the French National Research Agency (Agence Nationale de la Recherche, ANR), Young Researcher programme (JCJC).</p>
+    </main>
+
+    <footer>© <span id="y"></span> Kerstin Hötte</footer>
+  </div>
+  <script>
+  (function () {
+    const root=document.documentElement, KEY="theme", btn=document.getElementById("toggle");
+    function apply(t){ root.setAttribute("data-theme", t); if(btn){ btn.textContent = t==="dark"?"🌙 Dark":t==="light"?"☀️ Light":"🌓 System"; } }
+    function cycle(){
+      const c = root.getAttribute("data-theme") || "system";
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const next = c==="system" ? (prefersDark ? "light" : "dark") : (c==="dark" ? "light" : "system");
+      try { localStorage.setItem(KEY, next); } catch(e) {}
+      apply(next);
+    }
+    let saved=null; try { saved = localStorage.getItem(KEY); } catch(e) {}
+    apply(saved || "system");
+    if (btn) btn.addEventListener("click", cycle);
+    document.getElementById('y').textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>

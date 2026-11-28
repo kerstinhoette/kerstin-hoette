@@ -1,10 +1,16 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en" data-theme="system">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kerstin Hötte — Economist</title>
-  <meta name="description" content="Kerstin Hötte — economist focused on economic and technological change, economic networks, climate and digital transformation. Assistant Professor, Kedge Business School, Paris." />
+  <link rel="canonical" href="https://kerstinhoette.github.io/kerstin-hoette/" />
+  <meta property="og:title" content="Kerstin Hötte — Economist" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kerstinhoette.github.io/kerstin-hoette/" />
+  <meta property="og:image" content="https://kerstinhoette.github.io/kerstin-hoette/me.jpg" />
+  <meta name="description" content="Kerstin Hötte — economist working on technological change, production and payment networks, real-time economic measurement, climate and digital transformation. Assistant Professor, Kedge Business School, Paris." />
   <meta name="color-scheme" content="light dark" />
   <style>
     
@@ -15,6 +21,7 @@
   [data-theme="dark"] { --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --link:#38bdf8; --card:#0f172a; --border:#1f2937; --btn:#1f2937; --btn-fg:#e5e7eb; }
   [data-theme="light"] { --bg:#fff; --fg:#0f172a; --muted:#475569; --link:#0ea5e9; --card:#f8fafc; --border:#e2e8f0; --btn:#111827; --btn-fg:#fff; }
 
+  *,*::before,*::after{box-sizing:border-box}
   html,body{height:100%}
   body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;
        background:radial-gradient(1200px 600px at 20% -10%, rgba(14,165,233,.12), transparent 60%),
@@ -38,6 +45,17 @@
   p{margin:0 0 12px}
   footer{margin-top:18px; color:var(--muted); font-size:14px}
   a{color:var(--link)}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 2px}
+  .tab{font-weight:600; text-decoration:none; color:var(--fg); border:1px solid var(--border); padding:6px 12px; border-radius:999px}
+  .tab:hover{border-color:var(--link); color:var(--link)}
+  .tab.new::after{content:"new"; margin-left:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+       color:var(--btn-fg); background:#10b981; padding:1px 6px; border-radius:999px; vertical-align:1px}
+  h2{font-size:20px; margin:22px 0 8px}
+  .news{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+  .news li{display:grid; grid-template-columns:84px 1fr; gap:10px; align-items:baseline}
+  .news .when{color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums}
+  .callout{border:1px solid var(--border); border-left:4px solid #10b981; border-radius:12px; padding:12px 14px; margin:14px 0; background:var(--bg)}
+  @media (max-width:520px){ .news li{grid-template-columns:1fr; gap:0} }
   .avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;border:2px solid var(--border);
           box-shadow:0 6px 16px rgba(0,0,0,.12); margin:10px 0}
 
@@ -48,7 +66,15 @@
     <header>
       <h1>Kerstin Hötte</h1>
       <img src="./me.jpg" alt="Kerstin Hötte" class="avatar" width="128" height="128" loading="lazy" />
-      <div class="sub">Economist · Production &amp; innovation networks · Technological change · Climate &amp; digital transformation</div>
+      <div class="sub">Economist · Production &amp; payment networks · Real-time economic measurement · Technological change · Climate &amp; digital transformation</div>
+
+      <nav class="tabs" aria-label="Site sections">
+        <a class="tab" href="./research.html">Current research</a>
+        <a class="tab" href="./publications.html">Publications</a>
+        <a class="tab new" href="./dinnet.html">ANR project DINNET</a>
+        <a class="tab" href="./running.html">Off the clock: running</a>
+        <a class="tab" href="./cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </nav>
 
       <nav>
         <a class="navlink" href="https://scholar.google.com/citations?user=XDDDizoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>  
@@ -58,19 +84,29 @@
       </nav>
 
       <div class="actions">
-        <a class="btn secondary" href="./cv.pdf" target="_blank" rel="noopener">CV</a>
-        <a class="btn secondary" href="mailto:kerstin.hotte@kedgebs.com">Email</a>        
-        <a class="btn secondary" href="./publications.html" target="_blank" rel="noopener">Publications</a>        
-        <a class="btn secondary" href="./research.html" target="_blank" rel="noopener">Current Research</a>
+        <a class="btn secondary" href="mailto:kerstin.hotte@kedgebs.com">Email</a>
         <!--<a class="btn secondary" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>-->
         <button id="toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌓 Theme</button>
       </div>
     </header>
 
     <main>
-      <p>I am an economist researching how technological change and economic disruptions reshape economies and societies, especially in the context of climate action, the digital transition and recent supply chain disruptions. Much of my research builds on empirical production and innovation network data and investigates how change can be traced in adaptive economic networks.</p> 
-      <p>Since 2024, I am an Assistant Professor of Ecological Economics (tenured) at Kedge Business School (Paris Campus). If you want to know more, please check out my CV or get in touch.</p>
-      <p>This site is intentionally minimal as it's still under construction. Find my full publication record on the publications page or via Google Scholar / ORCID.</p>
+      <p>I am an economist researching how technological change and economic shocks reshape economies and societies, especially in the context of climate action, the digital transition and supply-chain disruptions. Much of my research builds on large-scale empirical network data — inter-industry payment flows, input–output tables and patents — and investigates how change emerges and propagates in adaptive economic networks.</p>
+      <p>Since 2024, I have been an Assistant Professor of Ecological Economics (tenured) at Kedge Business School (Paris Campus), and I remain an Oxford Martin Fellow at the University of Oxford. Find out more on the <a href="./research.html">research page</a>, in my <a href="./cv.pdf" target="_blank" rel="noopener">CV</a>, or get in touch.</p>
+
+      <div class="callout">
+        <strong>New project:</strong> my ANR JCJC project <a href="./dinnet.html"><em>DINNET — Dissecting inflation in large-scale payment network data in real time</em></a> has been funded by the French National Research Agency. More details coming soon.
+      </div>
+
+      <h2>Recent news</h2>
+      <ul class="news">
+        <li><span class="when">2026</span><span>ANR JCJC grant awarded for <a href="./dinnet.html">DINNET</a> — real-time measurement of inflation in payment networks.</span></li>
+        <li><span class="when">2026</span><span>Published: <a href="https://doi.org/10.1093/jrsssa/qnag061" target="_blank" rel="noopener">Economic nowcasting with large-scale inter-industry payment data using a network approach</a>, <em>Journal of the Royal Statistical Society: Series A</em> (with A. Mantziou, M. Cucuringu, G. Reinert).</span></li>
+        <li><span class="when">2026</span><span>Published: <a href="https://doi.org/10.1093/scipol/scag037" target="_blank" rel="noopener">Making intellectual property rights work for climate technology transfer and innovation in developing countries</a>, <em>Science and Public Policy</em> (with S.J. Jee, C. Ring, R. Burrell).</span></li>
+        <li><span class="when">2026</span><span>Essay “Informed technological optimism to shape the future” in the <a href="https://www.karlspreis.de/files/docs/Publications/Charlemagne%20Prize%20Academy_Annual%20Report%202025.pdf" target="_blank" rel="noopener">Charlemagne Prize Academy Report on the Future of the Union</a>.</span></li>
+        <li><span class="when">2026</span><span>New preprint: <a href="https://doi.org/10.48550/arXiv.2609.37343" target="_blank" rel="noopener">Classification as search infrastructure</a> (with N. Barbieri, S.J. Jee).</span></li>
+        <li><span class="when">2026</span><span>Invited keynote at the 10th IEAERE Patent Summer School, University of Ferrara.</span></li>
+      </ul>
     </main>
 
     <footer>© <span id="y"></span> Kerstin Hötte</footer>
@@ -93,3 +129,5 @@
   <script>(function(){const payload={t:Date.now(),path:location.pathname+location.search,ref:document.referrer||null};console.log("[analytics] pageview",payload);})();</script>
 </body>
 </html>
+
+</body></html>

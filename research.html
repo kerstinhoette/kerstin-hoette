@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Research — Kerstin Hötte</title>
+  <meta name="description" content="Ongoing research of Kerstin Hötte: payment network data and nowcasting, inflation in production networks, patent classification, industrial architecture, technology and work." />
   <meta name="color-scheme" content="light dark" />
   <style>
   :root { --bg:#fff; --fg:#0f172a; --muted:#475569; --link:#0ea5e9; --card:#f8fafc; --border:#e2e8f0; --btn:#111827; --btn-fg:#fff; }
@@ -15,6 +16,7 @@
 
   body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial; background:var(--bg); color:var(--fg);}
   .wrap{max-width:980px;margin:0 auto;padding:24px}
+  a{color:var(--link)}
   header a{text-decoration:none; font-weight:600; color:var(--link)}
   h1{margin:0 0 8px} .sub{color:var(--muted); margin:0 0 16px}
   h2{margin:22px 0 10px; font-size:clamp(20px,3vw,26px)}
@@ -31,6 +33,8 @@
   .btn.secondary{background:transparent;color:var(--fg)}
   .theme-toggle{display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
        border:1px solid var(--border); padding:6px 10px; border-radius:10px; background:transparent; font-weight:600}
+  header a[aria-current]{color:var(--fg); text-decoration:underline; text-underline-offset:3px}
+  .tag{display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:2px; background:#10b981; color:#fff}
   footer{margin-top:24px; color:var(--muted); font-size:14px}
   </style>
 </head>
@@ -38,10 +42,11 @@
   <div class="wrap" role="main">
     <header>
       <h1>Ongoing Research Activities</h1>
-      <p class="sub"><a href="./index.html">← Back to home</a> ·
+      <p class="sub"><a href="./index.html">← Home</a> ·
+         <a href="./research.html" aria-current="page">Research</a> ·
          <a href="./publications.html">Publications</a> ·
-         <a href="https://scholar.google.com/citations?user=XDDDizoAAAAJ" target="_blank" rel="noopener">Google Scholar</a> ·
-         <a href="https://orcid.org/0000-0002-8633-4225" target="_blank" rel="noopener">ORCID</a> ·
+         <a href="./dinnet.html">ANR project DINNET</a> ·
+         <a href="./running.html">Running</a> ·
          <a href="./cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
       <button id="toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">🌓 System</button>
     </header>
@@ -50,48 +55,54 @@
 
       <!-- 1) PAYMENT DATA -->
       <section class="card" id="payment-data">
-        <h2>1) Payment data research</h2>
+        <h2>1) Payment data, real-time measurement &amp; nowcasting</h2>
         <p>
           Real-time, high-granularity <strong>inter-industry payment data</strong> to measure economic activity,
-          map production networks, and <strong>nowcast GDP</strong>. Previous work focused on data validation and aggregate statistical nowcasting using network models. 
-          In follow-on projects, my colleagues and I use the data in applied economic research and forecasting. I also host a bimonthly “Payment Data Research” seminar series 
-          with other researchers and policy practitioners using the data. If you’d like to join our network, please <a href="mailto:kerstin.hotte@kedgebs.com">get in touch</a>.
+          map production networks, and <strong>nowcast GDP</strong>. Earlier work validated the data against national accounts and developed
+          network time-series models for nowcasting, in collaboration with the UK Office for National Statistics.
+          The next step is to use the data to trace <strong>prices and inflation</strong> through production networks — the focus of my
+          new ANR project <a href="./dinnet.html">DINNET</a>.
+          I also host a bimonthly “Payment Data Research” seminar series with researchers and policy practitioners using the data.
+          If you’d like to join our network, please <a href="mailto:kerstin.hotte@kedgebs.com">get in touch</a>.
         </p>
         <h3>Related outputs</h3>
         <ul class="publist">
           <li>
-            Mapping the disaggregated economy in real time — Economic Systems Research (2025).
-            <a href="https://www.tandfonline.com/doi/full/10.1080/09535314.2025.2518944" target="_blank" rel="noopener">Published paper</a>.
+            Mapping the disaggregated economy in real time — <em>Economic Systems Research</em> (2025).
+            <a href="https://doi.org/10.1080/09535314.2025.2518944" target="_blank" rel="noopener">Published paper</a>.
             <div class="subtle">
-              Benchmarks the experimental data on inter-industrial payment flows against official input–output tables and macroeconmic indicators from national accounts, supplemented with a validation at the 5-digit level and our current knowledge on granular production networks. 
-              Gives guidance on aligning bottom-up transactions with national accounts and discusses key challenges when using the data in applied economic research. 
+              Benchmarks the experimental data on inter-industry payment flows against official input–output tables and macroeconomic indicators from national accounts, supplemented with a validation at the 5-digit level and our current knowledge on granular production networks.
+              Gives guidance on aligning bottom-up transactions with national accounts and discusses key challenges when using the data in applied economic research.
             </div>
           </li>
           <li>
-            Revisiting Hötte (2025): A Companion Analysis with Extended Evidence from UK Inter-Industry Payment Data, 2017–2024 — ESCoE Technical Report No. 33.
-            <a href="https://arxiv.org/pdf/2508.17695" target="_blank" rel="noopener">arXiv:2407.14776</a>.
+            Economic nowcasting with large-scale inter-industry payment data using a network approach — <em>Journal of the Royal Statistical Society: Series A</em> (2026),
+            with <a href="https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/mantziou/" target="_blank" rel="noopener">Anastasia Mantziou</a>,
+            <a href="https://www.math.ucla.edu/~mihai/" target="_blank" rel="noopener">Mihai Cucuringu</a> and
+            <a href="https://www.stats.ox.ac.uk/people/gesine-reinert" target="_blank" rel="noopener">Gesine Reinert</a>.
+            <a href="https://doi.org/10.1093/jrsssa/qnag061" target="_blank" rel="noopener">Published paper</a>.
             <div class="subtle">
-              Update of the published paper: provides a comprehensive descriptive analysis and benchmarking of the novel much more comprehensive public 5-digit version of the payment data released in 2025. 
-              Enriched by additional statistics and discussions. 
+              Introduces GNAR-ex, a network time-series model on UK monthly industry-to-industry payments; improves macro- and industry-level nowcasts.
             </div>
           </li>
           <li>
-            GDP nowcasting with large-scale inter-industry payment data — a network approach
-            (with <a href="https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/mantziou/" target="_blank" rel="noopener">Anastasia Mantziou</a>,
-            <a href="https://www.math.ucla.edu/~mihai/" target="_blank" rel="noopener">Mihai Cucuringu</a>,
-            <a href="https://www.stats.ox.ac.uk/people/gesine-reinert" target="_blank" rel="noopener">Gesine Reinert</a>).
-            <a href="https://arxiv.org/abs/2411.02029" target="_blank" rel="noopener">arXiv:2411.02029</a>.
+            Revisiting Hötte (2025): A companion analysis with extended evidence from UK inter-industry payment data, 2017–2024 — ESCoE Technical Report No. 33 (2026).
+            <a href="https://escoe-website.s3.amazonaws.com/wp-content/uploads/2026/01/02150317/ESCoE-TR-33.pdf" target="_blank" rel="noopener">Report</a> ·
+            <a href="https://arxiv.org/abs/2508.17695" target="_blank" rel="noopener">arXiv:2508.17695</a>.
             <div class="subtle">
-              Introduces GNAR-ex, a network time-series model on UK monthly industry-to-industry payments; improves macro & industry-level nowcasts.
+              Comprehensive descriptive analysis and benchmarking of the much richer public 5-digit release of the payment data published in 2025, enriched by additional statistics and discussion.
             </div>
           </li>
-          
+          <li>
+            Work in progress: <em>Dissecting inflation in large-scale payment network data</em> (with Alex Gibberd and Philipp Mundt) and
+            <em>Model selection for GNAR-ex models with an application to GDP nowcasting</em> (with D. Sap, A. Mantziou, M. Cucuringu, I. Ursul, G. Reinert).
+          </li>
         </ul>
 
         <h3>UK source data (ONS)</h3>
         <p>
           Public experimental datasets that underpin this research:
-          <a class="pill" href="https://www.ons.gov.uk/economy/economicoutputandproductivity/output/articles/industrytoindustrypaymentflowsuk/2017to2024experimentaldata" target="_blank" rel="noopener">ONS article (latest)</a>
+          <a class="pill" href="https://www.ons.gov.uk/economy/economicoutputandproductivity/output/articles/industrytoindustrypaymentflowsuk/2017to2024experimentaldata" target="_blank" rel="noopener">ONS article</a>
           <a class="pill" href="https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/industrytoindustrypaymentflowsukexperimentaldataandinsights" target="_blank" rel="noopener">ONS dataset</a>
           <a class="pill" href="https://www.ons.gov.uk/economy/economicoutputandproductivity/output/methodologies/industrytoindustrymonthlypaymentsukqmi" target="_blank" rel="noopener">ONS methods (QMI)</a>
         </p>
@@ -99,15 +110,20 @@
 
       <!-- 2) PATENT CLASSIFICATION -->
       <section class="card" id="patent-classification">
-        <h2>2) Patent classification projects</h2>
+        <h2>2) Classification systems &amp; knowledge diffusion</h2>
         <p>
-          Ongoing work with <a href="https://www.sustainability-seeds.org/barbieri/index.html" target="_blank" rel="noopener">Nicolò Barbieri</a> 
-          on how reclassifications and revisions in classification systems influence knowledge diffusion. 
-        </p>        
+          Ongoing work with <a href="https://www.sustainability-seeds.org/barbieri/index.html" target="_blank" rel="noopener">Nicolò Barbieri</a>
+          and <a href="https://business.leeds.ac.uk/departments-analytics-technology-operations/staff/2848/dr-su-jung-jee" target="_blank" rel="noopener">Su Jung Jee</a>
+          on how technology classification systems evolve — through the creation of new categories, reclassifications and clean-ups — and how this shapes
+          what we can find, measure and learn from the stock of codified knowledge, including how we count “green” technologies.
+        </p>
         <h3>Related outputs</h3>
         <ul class="publist">
-          <li>Barbieri, Hötte &amp; Persoon (2025) <em>The evolving boundary of green technology</em>, 
-            <a href="https://arxiv.org/abs/2503.21310" target="_blank" rel="noopener">arxiv preprint</a></li>
+          <li>Hötte, Barbieri &amp; Jee (2026) <em>Classification as search infrastructure: How category creation, addition and cleanup shape knowledge retrieval</em>,
+            <a href="https://doi.org/10.48550/arXiv.2609.37343" target="_blank" rel="noopener">arXiv preprint</a> <span class="tag">new</span></li>
+          <li>Barbieri, Hötte &amp; Persoon (2025) <em>The evolving boundary of green technologies</em>,
+            <a href="https://arxiv.org/abs/2503.21310" target="_blank" rel="noopener">arXiv preprint</a>
+            <div class="subtle">Shows how reclassifications, classification timing and quality cut-offs shape green patent counts.</div></li>
           <li>Hötte (2023) <em>Demand-pull, technology-push, and the direction of technological change</em>, Research Policy.
             <a href="https://doi.org/10.1016/j.respol.2023.104740" target="_blank" rel="noopener">DOI</a></li>
         </ul>
@@ -115,48 +131,45 @@
 
       <!-- 3) INDUSTRIAL ARCHITECTURE -->
       <section class="card" id="industrial-architecture">
-        <h2>3) Industrial architecture, supply chain networks & trajectories of development</h2>
+        <h2>3) Industrial architecture, supply chain networks &amp; trajectories of development</h2>
         <p>
           Tracing technological path-dependencies and specialisation trajectories by building network-based measures of industrial
           <strong>architecture</strong> on a time series of large-scale supply chain data inferred from
           <strong>multi-regional product-by-product input–output</strong> tables. Joint with
           <a href="https://business.leeds.ac.uk/departments-analytics-technology-operations/staff/2848/dr-su-jung-jee" target="_blank" rel="noopener">Su Jung Jee</a>.
-          We build on previous insights on how technological learning trajectories shape capability formation and patterns of specialisation.
+          We build on previous insights on how technological learning trajectories and intellectual property institutions shape capability formation and patterns of specialisation.
         </p>
         <h3>Related outputs</h3>
         <ul class="publist">
+          <li>Jee, Hötte, Ring &amp; Burrell (2026) <em>Making intellectual property rights work for climate technology transfer and innovation in developing countries</em>, Science and Public Policy.
+            <a href="https://doi.org/10.1093/scipol/scag037" target="_blank" rel="noopener">DOI</a></li>
           <li>Jee &amp; Hötte — <em>From catch-up to frontier: the utility model as a learning device to escape the middle-income trap</em>.
             <a href="https://arxiv.org/abs/2408.14205" target="_blank" rel="noopener">arXiv</a></li>
-          <li>Jee, Hötte, Ring &amp; Burrell — <em>Making IPRs work for climate technology transfer & innovation in developing countries (forthcoming in Science and Public Policy)</em>.
-            <a href="https://arxiv.org/pdf/2408.12338" target="_blank" rel="noopener">arXiv PDF</a></li>
+          <li>Work in progress: Jee &amp; Hötte — <em>The architecture of global value chains and technological transition dynamics: an application to sustainable mobility</em>.</li>
         </ul>
       </section>
 
-      <!-- UNDER REVIEW 
-      <section class="card" id="under-review">
-        <h2>Under review (with short descriptions)</h2>
+      <!-- 4) TECHNOLOGY, AI & WORK -->
+      <section class="card" id="technology-work">
+        <h2>4) Technology, AI &amp; the future of work</h2>
+        <p>
+          How do we measure AI, and who gains when new technologies diffuse? This strand combines systematic evidence reviews,
+          measurement and public-finance analysis to inform governance of the digital transition.
+        </p>
+        <h3>Related outputs</h3>
         <ul class="publist">
-          <li><em>The evolving boundary of green technologies</em> — with
-            <a href="https://scholar.google.com/citations?hl=en&user=M1EuuKQAAAAJ" target="_blank" rel="noopener">Nicolò Barbieri</a> and
-            <a href="https://research.tue.nl/en/persons/peter-persoon" target="_blank" rel="noopener">Peter G. J. Persoon</a>.
-            <a href="https://arxiv.org/abs/2503.21310" target="_blank" rel="noopener">arXiv</a>.
-            <div class="subtle">Shows how reclassifications, CPC timing and quality cut-offs bias green patent counts; acceleration with a shift towards Asia.</div></li>
-          <li><em>From catch-up to frontier: the utility model as a learning device…</em> — with
-            <a href="https://business.leeds.ac.uk/departments-analytics-technology-operations/staff/2848/dr-su-jung-jee" target="_blank" rel="noopener">Su Jung Jee</a>.
-            <a href="https://arxiv.org/abs/2408.14205" target="_blank" rel="noopener">arXiv</a>.
-            <div class="subtle">Utility models spur capability formation; later frontier shift reduces reliance on UMs.</div></li>
-          <li><em>GDP nowcasting with inter-industry payment data using a network approach</em> — with
-            <a href="https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/mantziou/" target="_blank" rel="noopener">Anastasia Mantziou</a>,
-            <a href="https://www.math.ucla.edu/~mihai/" target="_blank" rel="noopener">Mihai Cucuringu</a>,
-            <a href="https://www.stats.ox.ac.uk/people/gesine-reinert" target="_blank" rel="noopener">Gesine Reinert</a>.
-            <a href="https://arxiv.org/abs/2411.02029" target="_blank" rel="noopener">arXiv</a>.
-            <div class="subtle">Network-aware GNAR-ex model; improves macro & sector nowcasts, robust to revisions.</div></li>
-          <li><em>Making IPRs work for climate technology transfer & innovation…</em> — with
-            <span class="subtle">coauthor links to be added</span>.
-            <a href="https://arxiv.org/pdf/2408.12338" target="_blank" rel="noopener">arXiv PDF</a>.
-            <div class="subtle">Review + interviews; emphasises role of trademarks & utility models for diffusion.</div></li>
+          <li>Hötte, Tarannum, Verendel &amp; Bennett (2026) <em>Measuring artificial intelligence: a systematic assessment and implications for governance</em>, Industrial and Corporate Change.
+            <a href="https://doi.org/10.1093/icc/dtaf047" target="_blank" rel="noopener">DOI</a></li>
+          <li>Hötte (2026) <em>Informed technological optimism to shape the future</em>, essay in the
+            <a href="https://www.karlspreis.de/files/docs/Publications/Charlemagne%20Prize%20Academy_Annual%20Report%202025.pdf" target="_blank" rel="noopener">Charlemagne Prize Academy Report on the Future of the Union</a>, pp. 34–37.
+            <div class="subtle">Argues that technological transitions are negotiated, and that policy should tilt them towards diffusion and inclusion — open standards, contestable infrastructure and strong labour-market institutions.</div></li>
+          <li>Hötte, Theodorakopoulos &amp; Koutroumpis (2024) <em>Automation and taxation</em>, Oxford Economic Papers.
+            <a href="https://doi.org/10.1093/oep/gpae006" target="_blank" rel="noopener">DOI</a></li>
+          <li>Hötte, Somers &amp; Theodorakopoulos (2023) <em>Technology and jobs: A systematic literature review</em>, Technological Forecasting and Social Change.
+            <a href="https://doi.org/10.1016/j.techfore.2023.122750" target="_blank" rel="noopener">DOI</a> ·
+            <a href="https://cepr.org/voxeu/columns/fear-technology-driven-unemployment-and-its-empirical-base" target="_blank" rel="noopener">VoxEU column</a></li>
         </ul>
-      </section>-->
+      </section>
 
     </main>
 
